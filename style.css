@@ -1,0 +1,97 @@
+
+/* Main webpage styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f8;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Main container */
+.container {
+    max-width: 650px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #344e86;
+}
+
+/* Subheadings */
+h2 {
+    color: #344e86;
+    margin-top: 25px;
+}
+
+/* Input labels */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Input and textarea styling */
+input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Textarea height */
+textarea {
+    height: 100px;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #344e86;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #24365f;
+}
+
+/* Exam list */
+li {
+    background-color: #eef2ff;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+/* Daily study plan cards */
+.plan-card {
+    background-color: #f3f5fc;
+    padding: 15px;
+    margin-top: 12px;
+    border-left: 5px solid #344e86;
+    border-radius: 6px;
+}
+
+/* Exam day styling */
+.exam-day {
+    border-left-color: #e49a35;
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+}

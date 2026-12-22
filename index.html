@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Study Planner</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My Exam Study Planner 📚</h1>
+        <p>Plan your studies and prepare smarter!</p>
+
+        <h2>Add Your Exam</h2>
+
+        <!-- Subject name -->
+        <label>Subject Name</label>
+        <input type="text" id="subject"
+               placeholder="Enter subject name">
+
+        <!-- Exam date -->
+        <label>Exam Date</label>
+        <input type="date" id="examDate">
+
+        <!-- Syllabus topics -->
+        <label>Syllabus Topics</label>
+        <textarea id="syllabus"
+            placeholder="Enter topics separated by commas
+Example: Arrays, Stack, Queue, Linked List"></textarea>
+
+        <!-- Add exam button -->
+        <button onclick="addExam()">Add Exam</button>
+
+        <h2>My Exams</h2>
+
+        <!-- Added exams appear here -->
+        <ul id="examList"></ul>
+
+        <!-- Generate study plan -->
+        <button onclick="generatePlan()">
+            Generate Daily Study Plan
+        </button>
+
+        <h2>Your Daily Study Plan</h2>
+
+        <!-- Generated plan appears here -->
+        <div id="studyPlan"></div>
+
+    </div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
