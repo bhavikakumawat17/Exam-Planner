@@ -1,57 +1,182 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Exam Study Planner</title>
 
-    <!-- Connect CSS file -->
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Connect CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
+    <main class="container">
 
-        <h1>My Exam Study Planner 📚</h1>
-        <p>Plan your studies and prepare smarter!</p>
+        <!-- Header -->
+        <header class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR PERSONAL STUDY COMPANION</span>
 
-        <h2>Add Your Exam</h2>
+                <h1>My Exam Study Planner 📚</h1>
 
-        <!-- Subject name -->
-        <label>Subject Name</label>
-        <input type="text" id="subject"
-               placeholder="Enter subject name">
+                <p>
+                    Plan better, study smarter and stay ahead of your exams.
+                </p>
+            </div>
 
-        <!-- Exam date -->
-        <label>Exam Date</label>
-        <input type="date" id="examDate">
+            <div class="hero-decoration">✦</div>
+        </header>
 
-        <!-- Syllabus topics -->
-        <label>Syllabus Topics</label>
-        <textarea id="syllabus"
-            placeholder="Enter topics separated by commas
-Example: Arrays, Stack, Queue, Linked List"></textarea>
+        <!-- Dashboard statistics -->
+        <section class="dashboard" aria-label="Study statistics">
 
-        <!-- Add exam button -->
-        <button onclick="addExam()">Add Exam</button>
+            <div class="stat-card">
+                <span class="stat-icon">📚</span>
+                <p class="stat-label">Total Exams</p>
+                <h2 id="totalExams">0</h2>
+            </div>
 
-        <h2>My Exams</h2>
+            <div class="stat-card">
+                <span class="stat-icon">✅</span>
+                <p class="stat-label">Tasks Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
 
-        <!-- Added exams appear here -->
-        <ul id="examList"></ul>
+            <div class="stat-card">
+                <span class="stat-icon">📈</span>
+                <p class="stat-label">Study Progress</p>
+                <h2 id="progressPercent">0%</h2>
+            </div>
 
-        <!-- Generate study plan -->
-        <button onclick="generatePlan()">
-            Generate Daily Study Plan
-        </button>
+        </section>
 
-        <h2>Your Daily Study Plan</h2>
+        <!-- Main two-column layout -->
+        <div class="main-layout">
 
-        <!-- Generated plan appears here -->
-        <div id="studyPlan"></div>
+            <!-- Left column -->
+            <div class="left-column">
 
-    </div>
+                <!-- Add exam form -->
+                <section class="panel">
 
-    <!-- Connect JavaScript file -->
+                    <div class="section-heading">
+                        <span class="heading-icon">✏️</span>
+                        <div>
+                            <h2>Add Your Exam</h2>
+                            <p>Enter your exam details and syllabus.</p>
+                        </div>
+                    </div>
+
+                    <form id="examForm">
+
+                        <div class="form-group">
+                            <label for="subject">Subject Name</label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                placeholder="e.g. Data Structures"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examDate">Exam Date</label>
+
+                            <input
+                                type="date"
+                                id="examDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="syllabus">Syllabus Topics</label>
+
+                            <textarea
+                                id="syllabus"
+                                placeholder="Enter topics separated by commas&#10;Example: Arrays, Stack, Queue, Linked List"
+                                required
+                            ></textarea>
+
+                            <small>Separate each topic using a comma.</small>
+                        </div>
+
+                        <!-- Inline error message -->
+                        <p id="formError" class="form-error"
+                           role="alert" aria-live="polite"></p>
+
+                        <button type="submit" class="primary-btn">
+                            + Add Exam
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- Exam list -->
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <span class="heading-icon">🗓️</span>
+                        <div>
+                            <h2>My Exams</h2>
+                            <p>Keep track of your upcoming exams.</p>
+                        </div>
+                    </div>
+
+                    <div id="examList" class="exam-list">
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Right column -->
+            <div class="right-column">
+
+                <section class="panel study-panel">
+
+                    <div class="section-heading">
+                        <span class="heading-icon">🎯</span>
+                        <div>
+                            <h2>Your Daily Study Plan</h2>
+                            <p>Your study journey, one day at a time.</p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="primary-btn generate-btn"
+                        onclick="generatePlan()"
+                    >
+                        Generate Daily Study Plan →
+                    </button>
+
+                    <!-- Progress area and timeline appear here -->
+                    <div id="studyPlan" aria-live="polite"></div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer>
+            Made with 💜 for smarter studying.
+        </footer>
+
+    </main>
+
+    <!-- Connect JavaScript -->
     <script src="script.js"></script>
 
 </body>

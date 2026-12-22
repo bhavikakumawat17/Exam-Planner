@@ -1,97 +1,285 @@
 
-/* Main webpage styling */
 body {
     font-family: Arial, sans-serif;
-    background-color: #eef2f8;
+    background: #eef2f8;
     margin: 0;
-    padding: 20px;
+    padding: 30px 15px;
+    color: #26334d;
 }
 
 /* Main container */
 .container {
-    max-width: 650px;
+    max-width: 1000px;
     margin: auto;
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
 }
 
-/* Main heading */
-h1 {
+/* Header */
+header {
     text-align: center;
-    color: #344e86;
+    margin-bottom: 30px;
 }
 
-/* Subheadings */
+h1 {
+    color: #344e86;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #68758c;
+    font-size: 16px;
+}
+
+/* Headings */
 h2 {
     color: #344e86;
     margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #344e86;
+}
+
+/* Dashboard cards */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: #f3f6fc;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f4;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #68758c;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #344e86;
+    margin: 10px 0;
+}
+
+/* Sections */
+.section {
+    background: #ffffff;
+    padding: 22px;
+    margin-top: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
 }
 
 /* Input labels */
-label {
+.section > label {
     display: block;
-    margin-top: 15px;
+    margin-top: 18px;
     font-weight: bold;
+    color: #344e86;
 }
 
-/* Input and textarea styling */
-input, textarea {
+/* Input boxes */
+input[type="text"],
+input[type="date"],
+textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 14px;
+    margin-top: 9px;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: #fafbfe;
 }
 
-/* Textarea height */
+input:focus,
+textarea:focus {
+    border-color: #344e86;
+    box-shadow: 0 0 0 3px rgba(52, 78, 134, 0.1);
+}
+
 textarea {
-    height: 100px;
+    height: 120px;
+    resize: vertical;
 }
 
 /* Buttons */
 button {
     width: 100%;
-    padding: 12px;
-    margin-top: 15px;
-    background-color: #344e86;
+    padding: 14px;
+    margin-top: 20px;
+    background: #344e86;
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-/* Button hover effect */
 button:hover {
-    background-color: #24365f;
+    background: #24365f;
+    transform: translateY(-2px);
 }
 
-/* Exam list */
-li {
-    background-color: #eef2ff;
+/* Exam cards */
+#examList {
+    padding: 0;
+    list-style: none;
+}
+
+.exam-card {
+    background: #f3f6fc;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border-left: 5px solid #344e86;
+    list-style: none;
+}
+
+.exam-card h3 {
+    margin-top: 0;
+}
+
+.exam-card p {
+    color: #59677e;
+    margin-bottom: 6px;
+}
+
+/* Study progress */
+.progress-section {
+    background: #f3f6fc;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 24px;
+    background: #dce3ef;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 24px;
+    background: #28a745;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 24px;
+    min-width: 0;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    box-sizing: border-box;
+}
+
+/* Daily task cards */
+.day-card {
+    background: #ffffff;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+    border: 1px solid #e1e7f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.day-card h3 {
+    border-bottom: 1px solid #e5eaf2;
+    padding-bottom: 12px;
+}
+
+.day-card ul {
+    padding: 0;
+}
+
+.day-card li {
+    list-style: none;
     padding: 12px;
     margin: 8px 0;
-    border-radius: 6px;
+    background: #f6f8fc;
+    border-radius: 7px;
 }
 
-/* Daily study plan cards */
-.plan-card {
-    background-color: #f3f5fc;
-    padding: 15px;
-    margin-top: 12px;
-    border-left: 5px solid #344e86;
-    border-radius: 6px;
+/* Task checkbox */
+.day-card label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    cursor: pointer;
+    margin: 0;
 }
 
-/* Exam day styling */
-.exam-day {
-    border-left-color: #e49a35;
+.day-card input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #28a745;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
-/* Mobile screen */
-@media (max-width: 600px) {
+/* Behind schedule warning */
+.warning {
+    background: #fff0f0;
+    color: #b00020;
+    padding: 16px;
+    margin: 18px 0;
+    border-left: 5px solid #e53935;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Empty message */
+.empty-message {
+    text-align: center;
+    color: #7b879a;
+    padding: 20px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px;
+    }
+
     .container {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .section {
         padding: 15px;
     }
 }
