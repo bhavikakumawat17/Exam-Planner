@@ -586,10 +586,12 @@ async function testBackend() {
         headers: {
             "Content-Type": "application/json"
         },
+        
 
         body: JSON.stringify({
             subject: "Python",
-            syllabus: "Loops, Functions, Lists"
+            syllabus: "Loops, Functions, Lists",
+            examDate: "2027-01-15"
         })
     });
 
@@ -597,4 +599,81 @@ async function testBackend() {
 
     console.log(data);
 }
+
+async function generateAIPlan() {
+
+    const output = document.getElementById("aiStudyPlan");
+
+    // Get values from the form
+    const formSubject = document.getElementById("subject").value.trim();
+    const formSyllabus = document.getElementById("syllabus").value.trim();
+    const formExamDate = document.getElementById("examDate").value;
+
+    let subject, syllabus, examDate;
+
+    // Use current form values if entered
+    if (formSubject || formSyllabus || formExamDate) {
+
+        if (!formSubject || !formSyllabus || !formExamDate) {
+            output.textContent = "Please enter subject, syllabus and exam date.";
+            return;
+        }
+
+        subject = formSubject;
+        syllabus = formSyllabus;
+        examDate = formExamDate;
+
+    } 
+    // Otherwise, use the most recently saved exam
+    else if (exams.length > 0) {
+
+        const lastExam = exams[exams.length - 1];
+
+        subject = lastExam.subject;
+        syllabus = lastExam.topics.join(", ");
+        examDate = lastExam.date;
+
+    } 
+    else {
+        output.textContent = "Please add an exam first.";
+        return;
+    }
+
+    output.textContent = "✨ Gemini is creating your study plan...";
+
+    try {
+
+        const response = await fetch("http://localhost:3000/generate-plan", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                subject: subject,
+                syllabus: syllabus,
+                examDate: examDate
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        output.textContent = data.studyPlan;
+output.classList.add("ai-plan-output");
+
+    } 
+    catch (error) {
+
+        console.error(error);
+
+        output.textContent = "Could not generate AI plan: " + error.message;
+
+    }
+}
+
 

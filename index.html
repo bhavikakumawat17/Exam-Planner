@@ -110,7 +110,6 @@
                             <small>Separate each topic using a comma.</small>
                         </div>
 
-                        <!-- Inline error message -->
                         <p id="formError" class="form-error"
                            role="alert" aria-live="polite"></p>
 
@@ -119,6 +118,18 @@
                         </button>
 
                     </form>
+
+                    <!-- Gemini AI button -->
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        onclick="generateAIPlan()"
+                    >
+                        ✨ Generate AI Study Plan
+                    </button>
+
+                    <!-- AI plan will appear here -->
+                    <div id="aiStudyPlan" aria-live="polite"></div>
 
                 </section>
 

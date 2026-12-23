@@ -24,6 +24,7 @@ app.get("/", (req, res) => {
 
 // AI study plan route
 app.post("/generate-plan", async (req, res) => {
+    console.log("AI request received!");
     try {
         const { subject, syllabus, examDate } = req.body;
 
@@ -49,18 +50,19 @@ app.post("/generate-plan", async (req, res) => {
             model: "gemini-3.8-flash",
             contents: prompt
         });
+        console.log("Gemini response received!");
 
         res.json({
             studyPlan: response.text
         });
 
     } catch (error) {
-        console.error("Gemini Error:", error);
+    console.error("Gemini Error:", error);
 
-        res.status(500).json({
-            error: "Could not generate study plan. Please try again."
-        });
-    }
+    res.status(500).json({
+        error: error.message
+    });
+}
 });
 
 // Start server

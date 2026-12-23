@@ -282,4 +282,20 @@ button:hover {
     .section {
         padding: 15px;
     }
+
+/* AI Generated Study Plan */
+
+.ai-plan-output {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f7f4ff;
+    border: 1px solid #e5dcff;
+    border-radius: 12px;
+    color: #333;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
 }
