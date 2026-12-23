@@ -1,38 +1,69 @@
 
-const cors = require("cors");
+require("dotenv").config();
+
 const express = require("express");
+const cors = require("cors");
+const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
 
-// Allow frontend to communicate with backend
+const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY
+});
+
 app.use(cors({
     origin: "http://127.0.0.1:5500"
 }));
 
-// Allow server to receive JSON
 app.use(express.json());
 
-// GET route
+// Home route
 app.get("/", (req, res) => {
     res.send("Exam Study Planner Server is running!");
 });
 
-// POST route
-app.post("/generate-plan", (req, res) => {
+// AI study plan route
+app.post("/generate-plan", async (req, res) => {
+    try {
+        const { subject, syllabus, examDate } = req.body;
 
-    const subject = req.body.subject;
-    const syllabus = req.body.syllabus;
+        if (!subject || !syllabus || !examDate) {
+            return res.status(400).json({
+                error: "Please provide subject, syllabus and exam date."
+            });
+        }
 
-    res.json({
-        message: "Syllabus received successfully!",
-        subject: subject,
-        syllabus: syllabus
-    });
+        const prompt = `
+        Create a day-by-day study plan for a student.
 
+        Subject: ${subject}
+        Syllabus: ${syllabus}
+        Exam Date: ${examDate}
+
+        Divide the syllabus into daily tasks.
+        Include revision before the exam.
+        Keep the plan simple and realistic.
+        `;
+
+        const response = await ai.models.generateContent({
+            model: "gemini-3.8-flash",
+            contents: prompt
+        });
+
+        res.json({
+            studyPlan: response.text
+        });
+
+    } catch (error) {
+        console.error("Gemini Error:", error);
+
+        res.status(500).json({
+            error: "Could not generate study plan. Please try again."
+        });
+    }
 });
 
 // Start server
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
-
