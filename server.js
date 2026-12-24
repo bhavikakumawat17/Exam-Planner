@@ -33,23 +33,48 @@ app.post("/generate-plan", async (req, res) => {
                 error: "Please provide subject, syllabus and exam date."
             });
         }
+const prompt = `
+Create a simple, realistic day-by-day study plan.
 
-        const prompt = `
-        Create a day-by-day study plan for a student.
+Subject: ${subject}
+Syllabus: ${syllabus}
+Exam Date: ${examDate}
 
-        Subject: ${subject}
-        Syllabus: ${syllabus}
-        Exam Date: ${examDate}
+Follow these formatting rules:
 
-        Divide the syllabus into daily tasks.
-        Include revision before the exam.
-        Keep the plan simple and realistic.
-        `;
+1. Use plain text only.
+2. Do not use Markdown symbols like **, ###, or ---.
+3. Put each heading on a separate line.
+4. Use clear headings such as:
+   STUDY PLAN
+   DAILY ROUTINE
+   WEEK 1
+   DAY 1
+   DAY 2
+   REVISION
+   EXAM DAY
+5. Put every daily task on a new line.
+6. Keep the plan simple and realistic.
+7. Include revision before the exam.
+`;
+       
+       
+        
+       let response;
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.8-flash",
-            contents: prompt
-        });
+try {
+    response = await ai.models.generateContent({
+        model: "gemini-3.8-flash",
+        contents: prompt
+    });
+} catch (error) {
+    console.log("First model failed. Trying fallback...");
+
+    response = await ai.models.generateContent({
+        model: "gemini-3.5-flash",
+        contents: prompt
+    });
+}
         console.log("Gemini response received!");
 
         res.json({

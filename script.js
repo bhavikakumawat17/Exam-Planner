@@ -128,6 +128,7 @@ function addExam() {
 // 6. DISPLAY EXAM CARDS
 // =====================================
 
+
 function displayExams() {
 
     let list = document.getElementById("examList");
@@ -159,7 +160,6 @@ function displayExams() {
         let daysLeft = getDaysLeft(exam.date);
 
         let card = document.createElement("div");
-
         card.className = "exam-card";
 
         let heading = document.createElement("h3");
@@ -172,7 +172,6 @@ function displayExams() {
         topics.textContent = "📖 " + exam.topics.length + " syllabus topics";
 
         let badge = document.createElement("span");
-
         badge.className = "days-badge";
         badge.textContent = daysLeft + " days left";
 
@@ -180,15 +179,70 @@ function displayExams() {
             badge.classList.add("exam-badge");
         }
 
+        // Delete button
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "🗑 Delete Plan";
+        deleteButton.className = "delete-plan-btn";
+
+        deleteButton.addEventListener("click", function() {
+            let index = exams.indexOf(exam);
+            deleteExam(index);
+        });
+
         card.appendChild(heading);
         card.appendChild(date);
         card.appendChild(topics);
         card.appendChild(badge);
+        card.appendChild(deleteButton);
 
         list.appendChild(card);
     });
 
     updateDashboard();
+}
+
+
+// Delete an existing exam and its daily tasks
+function deleteExam(index) {
+
+    if (index < 0 || index >= exams.length) {
+        return;
+    }
+
+    let subject = exams[index].subject;
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete the " +
+        subject + " study plan?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    // Remove the selected exam
+    exams.splice(index, 1);
+
+    // Remove daily tasks belonging to this subject
+    dailyTasks = dailyTasks.filter(
+        task => task.subject !== subject
+    );
+
+    // Save updated information
+    saveData();
+
+    // Refresh the page sections
+    displayExams();
+    displayStudyPlan();
+
+    // Clear AI plan display
+    let aiOutput = document.getElementById("aiStudyPlan");
+
+    if (aiOutput) {
+        aiOutput.innerHTML = "";
+    }
+
+    alert("Study plan deleted successfully!");
 }
 
 // =====================================
@@ -662,9 +716,7 @@ async function generateAIPlan() {
         if (!response.ok) {
             throw new Error(data.error || "Something went wrong.");
         }
-
-        output.textContent = data.studyPlan;
-output.classList.add("ai-plan-output");
+displayAIPlan(data.studyPlan);
 
     } 
     catch (error) {
@@ -674,6 +726,68 @@ output.classList.add("ai-plan-output");
         output.textContent = "Could not generate AI plan: " + error.message;
 
     }
+
+function displayAIPlan(plan) {
+
+    const output = document.getElementById("aiStudyPlan");
+
+    // Clear previous plan
+    output.innerHTML = "";
+
+    // Add main title
+    const title = document.createElement("h2");
+    title.className = "ai-title";
+    title.textContent = "✨ Your AI Study Plan";
+    output.appendChild(title);
+
+    // Split AI response into separate lines
+    const lines = plan.split("\n");
+
+    lines.forEach(line => {
+
+        line = line.trim();
+
+        if (!line) return;
+
+        const item = document.createElement("div");
+
+        // Week heading
+        if (/^WEEK\s+\d+/i.test(line)) {
+            item.className = "ai-week";
+            item.textContent = "📚 " + line;
+        }
+
+        // Day heading
+        else if (/^DAY\s+\d+/i.test(line)) {
+            item.className = "ai-day";
+            item.textContent = "📅 " + line;
+        }
+
+        // Revision heading
+        else if (/^REVISION/i.test(line)) {
+            item.className = "ai-revision";
+            item.textContent = "🔄 " + line;
+        }
+
+        // Exam day heading
+        else if (/^EXAM DAY/i.test(line)) {
+            item.className = "ai-exam";
+            item.textContent = "🎯 " + line;
+        }
+
+        // Other study tasks
+        else {
+            item.className = "ai-task";
+            item.textContent = "✓ " + line;
+        }
+
+        output.appendChild(item);
+
+    });
+
+    output.classList.add("ai-plan-output");
+}
+
 }
 
 

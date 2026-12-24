@@ -285,17 +285,146 @@ button:hover {
 
 /* AI Generated Study Plan */
 
+/* AI Generated Study Plan */
+
 .ai-plan-output {
-    margin-top: 20px;
-    padding: 20px;
-    background: #f7f4ff;
-    border: 1px solid #e5dcff;
-    border-radius: 12px;
-    color: #333;
-    line-height: 1.8;
+    margin-top: 25px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f7f4ff, #eef2ff);
+    border: 1px solid #ded5ff;
+    border-radius: 16px;
+    color: #34304a;
+    line-height: 1.9;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    font-size: 14px;
+    font-size: 15px;
+    box-shadow: 0 5px 18px rgba(100, 80, 160, 0.08);
 }
+
+/* =================================
+   AI GENERATED STUDY PLAN
+================================= */
+
+.ai-plan-output {
+    margin-top: 25px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f6ff, #f0f4ff);
+    border: 1px solid #e2d9ff;
+    border-radius: 18px;
+    color: #34304a;
+    box-shadow: 0 5px 20px rgba(90, 70, 150, 0.08);
+    overflow-wrap: anywhere;
+}
+
+/* Main heading */
+.ai-title {
+    font-size: 25px;
+    font-weight: 700;
+    color: #6846b5;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ded4ff;
+}
+
+/* Week headings */
+.ai-week {
+    background: #e9e1ff;
+    color: #59349d;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 22px;
+    margin-bottom: 15px;
+}
+
+/* Day headings */
+.ai-day {
+    color: #5141a0;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    padding-left: 5px;
+}
+
+/* Individual tasks */
+.ai-task {
+    background: #ffffff;
+    padding: 11px 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+    border-left: 4px solid #9b83e6;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #454052;
+}
+
+/* Revision section */
+.ai-revision {
+    background: #e5f7ed;
+    color: #21734a;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+/* Exam day section */
+.ai-exam {
+    background: #fff0dc;
+    color: #a45b12;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+
+    .ai-plan-output {
+        padding: 15px;
+    }
+
+    .ai-title {
+        font-size: 21px;
+    }
+
+    .ai-week {
+        font-size: 17px;
+    }
+
+    .ai-task {
+        font-size: 13px;
+    }
+}
+
+/* Delete Study Plan Button */
+
+.delete-plan-btn {
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: #fff0f0;
+    color: #d64545;
+    border: 1px solid #ffd0d0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-plan-btn:hover {
+    background: #d64545;
+    color: white;
+    border-color: #d64545;
+}
+
+
 
 }
