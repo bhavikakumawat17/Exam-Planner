@@ -128,23 +128,33 @@ function addExam() {
 // 6. DISPLAY EXAM CARDS
 // =====================================
 
-
 function displayExams() {
 
     let list = document.getElementById("examList");
 
     list.innerHTML = "";
 
-    // Show empty message
+    // Empty state
     if (exams.length === 0) {
 
-        list.innerHTML = `
-            <div class="empty-state">
-                <div class="empty-icon">📚</div>
-                <p>No exams added yet.</p>
-                <p>Start by adding your first exam!</p>
-            </div>
-        `;
+        let empty = document.createElement("div");
+        empty.className = "exam-empty";
+
+        let icon = document.createElement("div");
+        icon.className = "exam-empty-icon";
+        icon.textContent = "📚";
+
+        let message = document.createElement("p");
+        message.textContent = "No exams added yet.";
+
+        let hint = document.createElement("small");
+        hint.textContent = "Your upcoming exams will appear here.";
+
+        empty.appendChild(icon);
+        empty.appendChild(message);
+        empty.appendChild(hint);
+
+        list.appendChild(empty);
 
         updateDashboard();
         return;
@@ -159,41 +169,102 @@ function displayExams() {
 
         let daysLeft = getDaysLeft(exam.date);
 
+        // Main card
         let card = document.createElement("div");
         card.className = "exam-card";
+
+        if (daysLeft <= 3) {
+            card.classList.add("exam-card-urgent");
+        }
+
+        // Calendar date on left
+        let calendar = document.createElement("div");
+        calendar.className = "exam-calendar";
+
+        let dateParts = exam.date.split("-");
+
+        let month = document.createElement("span");
+        month.className = "calendar-month";
+
+        month.textContent = new Date(
+            exam.date + "T00:00:00"
+        ).toLocaleDateString("en-IN", {
+            month: "short"
+        }).toUpperCase();
+
+        let day = document.createElement("strong");
+        day.className = "calendar-day";
+        day.textContent = dateParts[2];
+
+        let year = document.createElement("small");
+        year.className = "calendar-year";
+        year.textContent = dateParts[0];
+
+        calendar.appendChild(month);
+        calendar.appendChild(day);
+        calendar.appendChild(year);
+
+        // Middle section
+        let details = document.createElement("div");
+        details.className = "exam-details";
 
         let heading = document.createElement("h3");
         heading.textContent = exam.subject;
 
-        let date = document.createElement("p");
-        date.textContent = "📅 Exam Date: " + formatDate(exam.date);
+        let topicLabel = document.createElement("p");
+        topicLabel.className = "exam-topic-label";
+        topicLabel.textContent = "SYLLABUS";
 
-        let topics = document.createElement("p");
-        topics.textContent = "📖 " + exam.topics.length + " syllabus topics";
+        let tags = document.createElement("div");
+        tags.className = "exam-topic-tags";
 
-        let badge = document.createElement("span");
-        badge.className = "days-badge";
-        badge.textContent = daysLeft + " days left";
+        exam.topics.forEach(topic => {
+
+            let tag = document.createElement("span");
+            tag.className = "exam-topic-tag";
+            tag.textContent = topic;
+
+            tags.appendChild(tag);
+        });
+
+        details.appendChild(heading);
+        details.appendChild(topicLabel);
+        details.appendChild(tags);
+
+        // Right section
+        let countdown = document.createElement("div");
+        countdown.className = "exam-countdown";
+
+        let number = document.createElement("strong");
+        number.textContent = daysLeft;
+
+        let label = document.createElement("span");
+        label.textContent = daysLeft === 1 ? "DAY LEFT" : "DAYS LEFT";
 
         if (daysLeft <= 3) {
-            badge.classList.add("exam-badge");
+            countdown.classList.add("countdown-urgent");
         }
 
-        // Delete button
+        countdown.appendChild(number);
+        countdown.appendChild(label);
+
+        // Quiet delete button
         let deleteButton = document.createElement("button");
-        deleteButton.textContent = "🗑 Delete Plan";
+        deleteButton.textContent = "Delete plan";
         deleteButton.className = "delete-plan-btn";
+        deleteButton.type = "button";
 
         deleteButton.addEventListener("click", function() {
             let index = exams.indexOf(exam);
             deleteExam(index);
         });
 
-        card.appendChild(heading);
-        card.appendChild(date);
-        card.appendChild(topics);
-        card.appendChild(badge);
-        card.appendChild(deleteButton);
+        details.appendChild(deleteButton);
+
+        // Assemble card
+        card.appendChild(calendar);
+        card.appendChild(details);
+        card.appendChild(countdown);
 
         list.appendChild(card);
     });
@@ -202,8 +273,10 @@ function displayExams() {
 }
 
 
+
 // Delete an existing exam and its daily tasks
 function deleteExam(index) {
+    alert("deleteExam function is running!");
 
     if (index < 0 || index >= exams.length) {
         return;
@@ -375,15 +448,15 @@ function updateDashboard() {
 // 9. DISPLAY DAILY STUDY TIMELINE
 // =====================================
 
+
 function displayStudyPlan() {
 
     let output = document.getElementById("studyPlan");
-
     output.innerHTML = "";
 
     let today = getToday();
 
-    // Count study and revision tasks
+    // Count overall progress
     let activeTasks = dailyTasks.filter(
         task => task.type !== "exam"
     );
@@ -398,7 +471,7 @@ function displayStudyPlan() {
         ? 0
         : Math.round((completed / total) * 100);
 
-    // Show empty message if no plan exists
+    // Empty state
     if (dailyTasks.length === 0) {
 
         output.innerHTML = `
@@ -413,27 +486,18 @@ function displayStudyPlan() {
         return;
     }
 
-    // Progress section
+    // Overall progress
     let progressSection = document.createElement("div");
-
     progressSection.className = "progress-section";
 
     progressSection.innerHTML = `
-        <h3>My Study Progress</h3>
-
+        <h3>Overall Study Progress</h3>
         <p>${completed} out of ${total} tasks completed</p>
 
-        <div class="progress-container"
-             role="progressbar"
-             aria-label="Study progress"
-             aria-valuemin="0"
-             aria-valuemax="100"
-             aria-valuenow="${progress}">
-
+        <div class="progress-container">
             <div class="progress-bar"
                  style="width: ${progress}%">
             </div>
-
         </div>
 
         <p>${progress}% completed</p>
@@ -441,16 +505,14 @@ function displayStudyPlan() {
 
     output.appendChild(progressSection);
 
-    // Find overdue tasks
+    // Behind schedule warning
     let behindTasks = activeTasks.filter(task => {
         return task.date < today && !task.completed;
     });
 
-    // Display warning
     if (behindTasks.length > 0) {
 
         let warning = document.createElement("div");
-
         warning.className = "warning";
 
         warning.textContent =
@@ -461,154 +523,187 @@ function displayStudyPlan() {
         output.appendChild(warning);
     }
 
-    // Sort all timeline events by date
-    let sortedTasks = [...dailyTasks].sort((a, b) => {
-        return a.date.localeCompare(b.date);
+    // Group tasks according to subject
+    let subjectGroups = {};
+
+    dailyTasks.forEach(task => {
+
+        if (!subjectGroups[task.subject]) {
+            subjectGroups[task.subject] = [];
+        }
+
+        subjectGroups[task.subject].push(task);
     });
 
-    // Create timeline
-    let timeline = document.createElement("div");
+    // Display each subject separately
+    Object.keys(subjectGroups).forEach(subject => {
 
-    timeline.className = "timeline";
+        let tasks = subjectGroups[subject];
 
-    sortedTasks.forEach(task => {
+        tasks.sort((a, b) =>
+            a.date.localeCompare(b.date)
+        );
 
-        let item = document.createElement("div");
+        let subjectTasks = tasks.filter(
+            task => task.type !== "exam"
+        );
 
-        // Different style for topic, revision and exam
-        item.className = "timeline-item " + task.type;
+        let subjectCompleted = subjectTasks.filter(
+            task => task.completed
+        ).length;
 
-        // Highlight today's events
-        if (task.date === today) {
-            item.classList.add("today");
-        }
+        let subjectTotal = subjectTasks.length;
 
-        // Display date
-        let dateHeading = document.createElement("div");
-
-        dateHeading.className = "timeline-date";
-
-        dateHeading.textContent = formatDate(task.date);
-
-        // Highlight today
-        if (task.date === today) {
-
-            let todayBadge = document.createElement("span");
-
-            todayBadge.className = "today-label";
-            todayBadge.textContent = "TODAY";
-
-            dateHeading.appendChild(todayBadge);
-        }
-
-        item.appendChild(dateHeading);
-
-        // Subject name
-        let heading = document.createElement("h3");
-
-        heading.textContent = task.subject;
-
-        item.appendChild(heading);
-
-        // Topic task
-        if (task.type === "topic") {
-
-            let list = document.createElement("ul");
-
-            let li = document.createElement("li");
-
-            let label = document.createElement("label");
-
-            let checkbox = document.createElement("input");
-
-            checkbox.type = "checkbox";
-            checkbox.checked = task.completed;
-
-            checkbox.setAttribute(
-                "aria-label",
-                task.subject + ": " + task.topic
+        let subjectProgress = subjectTotal === 0
+            ? 0
+            : Math.round(
+                (subjectCompleted / subjectTotal) * 100
             );
 
-            checkbox.addEventListener("change", () => {
-                task.completed = checkbox.checked;
+        // Main subject card
+        let subjectCard = document.createElement("div");
+        subjectCard.className = "subject-plan-card";
 
-                saveData();
-                displayStudyPlan();
-            });
+        // Subject heading
+        let heading = document.createElement("div");
+        heading.className = "subject-plan-header";
 
-            let text = document.createElement("span");
+        heading.innerHTML = `
+            <h3>📚 ${subject}</h3>
+            <span>${subjectTotal} study tasks</span>
+        `;
 
-            text.textContent = task.topic;
+        subjectCard.appendChild(heading);
 
-            label.appendChild(checkbox);
-            label.appendChild(text);
+        // Individual subject progress
+        let progressBox = document.createElement("div");
+        progressBox.className = "subject-progress";
 
-            li.appendChild(label);
-            list.appendChild(li);
+        progressBox.innerHTML = `
+            <div class="subject-progress-info">
+                <span>Subject Progress</span>
+                <strong>${subjectProgress}%</strong>
+            </div>
 
-            item.appendChild(list);
-        }
+            <div class="subject-progress-track">
+                <div class="subject-progress-bar"
+                     style="width: ${subjectProgress}%">
+                </div>
+            </div>
 
-        // Revision task
-        else if (task.type === "revision") {
+            <small>
+                ${subjectCompleted} of ${subjectTotal} tasks completed
+            </small>
+        `;
 
-            let badge = document.createElement("span");
+        subjectCard.appendChild(progressBox);
 
-            badge.className = "event-badge";
-            badge.textContent = "REVISION DAY";
+        // Subject's daily tasks
+        let taskList = document.createElement("div");
+        taskList.className = "subject-task-list";
 
-            item.appendChild(badge);
+        tasks.forEach(task => {
 
-            let label = document.createElement("label");
+            let taskCard = document.createElement("div");
+            taskCard.className =
+                "subject-task " + task.type;
 
-            label.style.marginTop = "12px";
+            // Date
+            let dateHeading = document.createElement("div");
+            dateHeading.className = "subject-task-date";
 
-            let checkbox = document.createElement("input");
+            dateHeading.textContent = formatDate(task.date);
 
-            checkbox.type = "checkbox";
-            checkbox.checked = task.completed;
+            if (task.date === today) {
 
-            checkbox.setAttribute(
-                "aria-label",
-                "Complete revision for " + task.subject
-            );
+                let todayBadge = document.createElement("span");
+                todayBadge.className = "today-label";
+                todayBadge.textContent = "TODAY";
 
-            checkbox.addEventListener("change", () => {
-                task.completed = checkbox.checked;
+                dateHeading.appendChild(todayBadge);
+            }
 
-                saveData();
-                displayStudyPlan();
-            });
+            taskCard.appendChild(dateHeading);
 
-            let text = document.createElement("span");
+            // Topic task
+            if (task.type === "topic") {
 
-            text.textContent = "Revise " + task.subject + " syllabus";
+                let label = document.createElement("label");
 
-            label.appendChild(checkbox);
-            label.appendChild(text);
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.completed;
 
-            item.appendChild(label);
-        }
-        
+                checkbox.addEventListener("change", () => {
 
-        // Exam day
-        else if (task.type === "exam") {
+                    task.completed = checkbox.checked;
 
-            let badge = document.createElement("span");
+                    saveData();
+                    displayStudyPlan();
+                });
 
-            badge.className = "event-badge";
-            badge.textContent = "EXAM DAY 🎓";
+                let text = document.createElement("span");
+                text.textContent = task.topic;
 
-            item.appendChild(badge);
-        }
+                label.appendChild(checkbox);
+                label.appendChild(text);
 
-        timeline.appendChild(item);
+                taskCard.appendChild(label);
+            }
+
+            // Revision task
+            else if (task.type === "revision") {
+
+                let badge = document.createElement("span");
+                badge.className = "event-badge";
+                badge.textContent = "🔄 REVISION DAY";
+
+                taskCard.appendChild(badge);
+
+                let label = document.createElement("label");
+
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.completed;
+
+                checkbox.addEventListener("change", () => {
+
+                    task.completed = checkbox.checked;
+
+                    saveData();
+                    displayStudyPlan();
+                });
+
+                let text = document.createElement("span");
+                text.textContent = "Revise " + subject + " syllabus";
+
+                label.appendChild(checkbox);
+                label.appendChild(text);
+
+                taskCard.appendChild(label);
+            }
+
+            // Exam day
+            else if (task.type === "exam") {
+
+                let badge = document.createElement("span");
+                badge.className = "event-badge";
+                badge.textContent = "🎓 EXAM DAY";
+
+                taskCard.appendChild(badge);
+            }
+
+            taskList.appendChild(taskCard);
+        });
+
+        subjectCard.appendChild(taskList);
+        output.appendChild(subjectCard);
     });
-
-    output.appendChild(timeline);
 
     updateDashboard();
 }
+
+   
 
 // =====================================
 // 10. CONNECT FORM TO JAVASCRIPT
